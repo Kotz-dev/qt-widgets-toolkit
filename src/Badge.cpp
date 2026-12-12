@@ -78,7 +78,7 @@ QString normalizeHexColor(const QString & get);
 
 QString normalizeHexColor(const QString& get) {
     QString str = get.trimmed();
-    if (!str.startsWith('#'))
+    if (!str.isEmpty() && !str.startsWith('#'))
         str.prepend('#');
     return str;
 }
@@ -89,7 +89,8 @@ QLabel *QtToolkit::Badge::attach(QWidget *target, int count,
     if (target == nullptr)
         return nullptr;
 
-    if (auto* existing = target->findChild<QLabel*>(kBadgeObjectName, Qt::FindDirectChildrenOnly))
+    if (auto* existing = target->findChild<QLabel*>(kBadgeObjectName,
+        Qt::FindDirectChildrenOnly))
     {
         setCount(existing, count);
         return existing;
